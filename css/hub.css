@@ -1,0 +1,183 @@
+/* ============================================================
+   hub.css — identidad visual del hub (irvingsoriano.com) sobre
+   la línea de tiempo. Carga DESPUÉS de styles.css.
+   · Paleta casi-negra del hub (tokens neutros; se conservan los
+     colores de generación/categoría de la línea de tiempo).
+   · Campo de estrellas de fondo (#sky) + apilado de contenido.
+   · Header del hub (marca, navegación, interruptor de tema).
+   · Secciones plegables y carrusel del cierre.
+   ============================================================ */
+
+/* ---------- 0. Tipografía display del hub ---------- */
+:root{ --font-display:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif; }
+.hero__title,
+.seccion__titulo,
+.evidencia__titulo,
+.cfold__sum > span,
+.leyenda__titulo{ font-family:var(--font-display); font-weight:800; letter-spacing:-.01em; }
+.hero__title{ font-weight:900; }
+
+/* ---------- 1. Paleta casi-negra del hub (override de neutros) --- */
+[data-theme="dark"]{
+  --bg:#0A0A0A;
+  --surface:#141414;
+  --surface-2:#1C1C1C;
+  --text:#EDEDED;
+  --muted:#A3A3A3;
+  --line:#262626;
+  --line-strong:#3A3A3A;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow-md:0 6px 24px rgba(0,0,0,.45);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#F3F4F7;
+  --surface:#FFFFFF;
+  --surface-2:#EDEFF3;
+  --text:#14161B;
+  --muted:#454A54;
+  --line:#E3E6EC;
+  --line-strong:#C9CED7;
+  --shadow-md:0 10px 30px rgba(20,30,60,.10);
+}
+body{
+  background:radial-gradient(1200px 500px at 15% -10%, rgba(255,255,255,.045), transparent 60%), var(--bg);
+}
+[data-theme="light"] body{
+  background:radial-gradient(1200px 500px at 15% -10%, rgba(70,90,140,.06), transparent 60%), var(--bg);
+}
+
+/* ---------- 2. Campo de estrellas + apilado ---------- */
+#sky{ position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+.hero, main, .pie{ position:relative; z-index:1; }
+.hub-top{ position:relative; z-index:2; }
+
+/* ---------- 3. Header del hub ---------- */
+.hub-top{
+  display:flex; align-items:center; gap:clamp(16px,2.5vw,34px);
+  max-width:1180px; margin:0 auto; padding:11px 20px;
+  border-bottom:1px solid var(--line);
+}
+.hub-brand{ display:flex; align-items:center; min-width:0; text-decoration:none; flex:1 1 0; }
+.hub-logo{ height:52px; width:auto; display:block; filter:drop-shadow(0 0 10px rgba(255,255,255,.08)); }
+[data-theme="light"] .hub-logo{ filter:none; }
+.hub-nav{ flex:0 0 auto; display:flex; justify-content:center; min-width:0; }
+.hub-seg{ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(14px,2.2vw,34px); }
+.hub-seg a{
+  padding:6px 2px; display:inline-flex; align-items:center;
+  font:600 14px var(--font-display); color:var(--muted); white-space:nowrap;
+  text-decoration:none; transition:color .18s;
+}
+.hub-seg a:hover{ color:var(--text); }
+.hub-right{ display:flex; align-items:center; gap:10px; flex:1 1 0; justify-content:flex-end; }
+.hub-tog{
+  width:38px; height:38px; border:1px solid var(--line-strong); border-radius:99px;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--muted); background:none; transition:all .18s ease-out;
+}
+.hub-tog:hover{ border-color:var(--text); color:var(--text); background:var(--surface-2); }
+.hub-tog svg{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.hub-tog .ico-sun{ display:none; }
+.hub-tog .ico-moon{ display:block; }
+[data-theme="light"] .hub-tog .ico-sun{ display:block; }
+[data-theme="light"] .hub-tog .ico-moon{ display:none; }
+.hub-burger{
+  display:none; width:38px; height:38px; border:1px solid var(--line-strong);
+  border-radius:8px; align-items:center; justify-content:center; background:none;
+}
+.hub-burger svg{ width:20px; height:20px; stroke:var(--text); fill:none; stroke-width:2; stroke-linecap:round; }
+
+/* el interruptor heredado de la barra ya no hace falta: lo lleva el header */
+.bar #tema{ display:none !important; }
+
+@media (max-width:760px){
+  .hub-top{ flex-wrap:wrap; gap:12px 14px; padding:12px 16px; }
+  .hub-right{ margin-left:auto; }
+  .hub-nav{ order:3; flex-basis:100%; }
+  .hub-seg{ display:none; }
+  .hub-seg.open{
+    display:flex; flex-direction:column; gap:2px; width:100%;
+    background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px;
+  }
+  .hub-seg.open a{ padding:10px 12px; justify-content:flex-start; }
+  .hub-burger{ display:inline-flex; }
+  .hub-logo{ height:44px; }
+}
+
+/* ---------- 4. Cierre: secciones plegables ---------- */
+.cfold{
+  max-width:82ch; margin:22px auto 0; text-align:left;
+  border:1px solid var(--line); border-radius:var(--r-md);
+  background:var(--surface); overflow:hidden;
+}
+.cfold__sum{
+  list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  gap:14px; padding:16px 20px; font-size:1.02rem; color:var(--text); user-select:none;
+}
+.cfold__sum::-webkit-details-marker{ display:none; }
+.cfold__sum > span{ font-size:1.05rem; }
+.cfold__chev{ width:20px; height:20px; flex:0 0 auto; color:var(--muted); transition:transform .24s ease; }
+.cfold[open] .cfold__chev{ transform:rotate(180deg); }
+.cfold > :not(summary){
+  margin:0 !important; padding:0 20px 20px !important; max-width:none !important;
+  border:0 !important; animation:cfoldIn .26s ease;
+}
+@keyframes cfoldIn{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
+
+/* ---------- 5. Cierre: carrusel de evidencias 01–05 ---------- */
+.cz{ max-width:860px; margin:40px auto 0; text-align:left; }
+.cz__head{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; }
+.cz__kicker{ font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0; }
+.cz__ctrls{ display:flex; align-items:center; gap:12px; }
+.cz__count{ font-size:.9rem; color:var(--muted); min-width:64px; text-align:center; }
+.cz__nav{
+  width:40px; height:40px; border:1px solid var(--line-strong); border-radius:99px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--surface); color:var(--text); transition:all .16s ease-out;
+}
+.cz__nav:hover{ border-color:var(--text); background:var(--surface-2); }
+.cz__nav svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+.cz__vp{ overflow:hidden; border-radius:var(--r-lg); }
+/* el <ol id="cierre-evidencias"> pasa a ser la pista del carrusel */
+.evidencias.cz__track{
+  display:flex; flex-wrap:nowrap; gap:0; margin:0; padding:0;
+  grid-template-columns:none;
+  transition:transform .5s cubic-bezier(.4,.1,.2,1);
+}
+.evidencias.cz__track .evidencia{
+  flex:0 0 100%; width:100%; min-height:100%;
+  padding:clamp(28px,4vw,44px); border-radius:var(--r-lg);
+  justify-items:start; text-align:left; gap:14px; align-content:center;
+}
+.evidencias.cz__track .evidencia__num{
+  font-family:var(--font-display); font-weight:900; font-size:2.4rem; line-height:1;
+  color:var(--line-strong); letter-spacing:0;
+}
+.evidencias.cz__track .evidencia__titulo{ font-size:clamp(1.3rem,2.4vw,1.75rem); }
+.evidencias.cz__track .evidencia p{ font-size:1.05rem; }
+.evidencias.cz__track .evidencia.is-cur{ animation:czIn .5s ease; }
+@keyframes czIn{ from{ opacity:.3; } to{ opacity:1; } }
+
+.cz__dots{ display:flex; justify-content:center; gap:9px; margin-top:20px; }
+.cz__dot{
+  width:9px; height:9px; border-radius:99px; border:0; padding:0;
+  background:var(--line-strong); transition:all .2s ease; cursor:pointer;
+}
+.cz__dot[aria-current="true"]{ background:var(--g-g3); width:26px; }
+[data-theme="dark"] .cz__dot[aria-current="true"]{ background:#93b4fd; }
+
+.cz__bar{ height:3px; border-radius:99px; background:var(--line); margin:16px auto 0; max-width:320px; overflow:hidden; }
+.cz__bar i{ display:block; height:100%; width:0; background:var(--g-g3); border-radius:99px; }
+[data-theme="dark"] .cz__bar i{ background:#93b4fd; }
+
+@media (prefers-reduced-motion:reduce){
+  .evidencias.cz__track{ transition:none; }
+  .evidencias.cz__track .evidencia.is-cur{ animation:none; }
+  .cfold > :not(summary){ animation:none; }
+}
+
+@media (max-width:620px){
+  .cz__head{ flex-direction:column; align-items:flex-start; gap:10px; }
+  .cz__ctrls{ align-self:stretch; justify-content:space-between; }
+}

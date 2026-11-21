@@ -1147,14 +1147,24 @@ function setupTooltip(){
 }
 
 function setupTema(){
-  const btn = $('#tema');
+  const btn = $('#tema');          // control heredado (oculto) de la barra
+  const hub = $('#hubTema');        // control del header del hub
+  const logo = $('#hubLogo');
   const set = oscuro => {
     document.documentElement.dataset.theme = oscuro ? 'dark' : 'light';
-    btn.setAttribute('aria-pressed', String(oscuro));
-    btn.title = oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    if(btn){ btn.setAttribute('aria-pressed', String(oscuro)); btn.title = oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'; }
+    if(logo) logo.src = oscuro ? 'assets/logo-brand.png' : 'assets/logo-brand-light.png';
+    try{ localStorage.setItem('irvin.tema', oscuro ? 'oscuro' : 'claro'); }catch(e){}
+    try{ window.dispatchEvent(new CustomEvent('temachange', { detail: oscuro ? 'oscuro' : 'claro' })); }catch(e){}
   };
-  set(window.matchMedia('(prefers-color-scheme: dark)').matches);
-  btn.addEventListener('click', () => set(document.documentElement.dataset.theme !== 'dark'));
+  // preferencia guardada › preferencia del sistema › oscuro (identidad del hub)
+  let inicial = 'oscuro';
+  try{ const s = localStorage.getItem('irvin.tema'); if(s === 'claro' || s === 'oscuro') inicial = s;
+       else if(window.matchMedia('(prefers-color-scheme: light)').matches) inicial = 'claro'; }catch(e){}
+  set(inicial === 'oscuro');
+  const alternar = () => set(document.documentElement.dataset.theme !== 'dark');
+  if(btn) btn.addEventListener('click', alternar);
+  if(hub) hub.addEventListener('click', alternar);
 }
 
 function setupTeclado(){

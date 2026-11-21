@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
 <title>Evolución de la Computación — Línea de tiempo interactiva</title>
+<script>
+/* tema temprano: evita el parpadeo antes de que cargue main.js (misma lógica que el hub) */
+(function(){try{var t=localStorage.getItem("irvin.tema");if(t!=="claro"&&t!=="oscuro"){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"claro":"oscuro";}document.documentElement.setAttribute("data-theme",t==="claro"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
+</script>
 <meta name="description" content="Línea de tiempo interactiva de la evolución de la computación: un camino que viaja de la máquina de Turing a la era de los datos, con 30 hitos, fuentes y bandas transversales.">
 <meta name="author" content="Irvin">
 
@@ -18,11 +23,36 @@
 <!-- Tipografía: IBM Plex Sans (UI) + IBM Plex Mono (años y etiquetas técnicas) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/hub.css">
 </head>
 <body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="hub-top">
+  <a class="hub-brand" href="https://irvingsoriano.com" aria-label="Irving Soriano · Inicio">
+    <img id="hubLogo" class="hub-logo" src="assets/logo-brand.png" alt="Irving Soriano">
+  </a>
+  <nav class="hub-nav"><div class="hub-seg" id="hubSeg">
+    <a href="https://irvingsoriano.com">Inicio</a>
+    <a href="https://irvingsoriano.com/perfil">Acerca de mí</a>
+    <a href="https://estudio.irvingsoriano.com">Learning Zone</a>
+    <a href="https://irvingsoriano.com/cursos">Comunidad</a>
+  </div></nav>
+  <div class="hub-right">
+    <button class="hub-tog" id="hubTema" type="button" aria-label="Cambiar tema">
+      <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+    </button>
+    <button class="hub-burger" id="hubBurger" type="button" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
 
 <a class="skip-link" href="#camino">Saltar al camino de hitos</a>
 
@@ -168,5 +198,18 @@
 <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
 
 <script src="js/main.js"></script>
+<script src="js/fondo.js"></script>
+<script src="js/hub.js"></script>
+<script>
+/* menú móvil del header del hub */
+(function(){
+  var b = document.getElementById("hubBurger"), seg = document.getElementById("hubSeg");
+  if(!b || !seg) return;
+  b.addEventListener("click", function(){
+    var open = seg.classList.toggle("open");
+    b.setAttribute("aria-expanded", String(open));
+  });
+})();
+</script>
 </body>
 </html>
